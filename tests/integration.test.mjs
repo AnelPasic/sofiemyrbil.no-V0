@@ -26,6 +26,22 @@ test('one canonical page per actual route, no missing component', () => {
   assert.equal(pages.find(p=>p.slug==='404')?.kind,'utility');
   for(const path of ['src/components/BaseLayout.astro','src/components/PageView.astro','src/components/Hero.astro','src/components/SiteChromeHeader.astro','src/components/PageSections.astro']) assert.ok(existsSync(join(root,path)),path);
 });
+test('Pages CMS metadata labels have valid string/false YAML types (v3 regression)', () => {
+  const config=YAML.parse(read('.pages.yml'));
+  const inspect=(value,context)=>{
+    if(Array.isArray(value))return value.forEach((x,i)=>inspect(x,context+'['+i+']'));
+    if(!value || typeof value!=='object')return;
+    if(Object.hasOwn(value,'label'))assert.ok(
+      typeof value.label==='string'||value.label===false,
+      context+'.label must be a string or false (quote numeric labels such as "404")'
+    );
+    for(const [key,sub] of Object.entries(value))inspect(sub,context+'.'+key);
+  };
+  inspect(config,'cms');
+  const notFoundEditor=config.content.find(entry=>entry.name==='starter404');
+  assert.equal(notFoundEditor?.label,'404');
+});
+
 test('native CMS exposes the one shared editorial hierarchy across all pages', () => {
   const source = read('.pages.yml');
   const parsed = YAML.parseDocument(source,{uniqueKeys:true});

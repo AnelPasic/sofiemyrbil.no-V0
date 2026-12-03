@@ -985,7 +985,7 @@ content:
       - { name: kind, label: Sidetype, type: string, required: true, readonly: true }
 
   - name: starter404
-    label: 404
+    label: "404"
     type: file
     path: src/content/pages/404.json
     format: json
