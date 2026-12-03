@@ -1,0 +1,42 @@
+name: Diagnose Pages CMS 3 configuration
+on:
+  push:
+    branches: [fix/pagescms-v3-validation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  config-v3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.12.0'
+      - name: Validate against Pages CMS 3.x authoritative source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/hunvreus/pagescms.git /tmp/pagescms
+          corepack enable
+          cd /tmp/pagescms
+          pnpm install --frozen-lockfile
+          cat > src/shared/sofiemyr-config.test.ts <<'VITEST'
+          import { readFileSync } from 'node:fs'
+          import { describe, it, expect } from 'vitest'
+          import { validateConfigurationSource } from '#/shared/configuration-source'
+          describe('Sofiemyr Bil .pages.yml Pages CMS v3 compatibility', () => {
+            it('has zero configuration errors', () => {
+              const content=readFileSync(process.env.GITHUB_WORKSPACE+'/.pages.yml','utf8')
+              const result=validateConfigurationSource(content)
+              const errors=result.diagnostics.filter(d=>d.severity==='error')
+              console.log('PAGES_CMS_ERRORS',JSON.stringify(errors,null,2))
+              console.log('PAGES_CMS_WARNINGS',JSON.stringify(result.diagnostics.filter(d=>d.severity==='warning').slice(0,30),null,2))
+              expect(errors).toEqual([])
+            })
+          })
+          VITEST
+          pnpm exec vitest run src/shared/sofiemyr-config.test.ts --reporter=verbose
