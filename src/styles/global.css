@@ -1,8 +1,48 @@
 @import "tailwindcss";
 @plugin "daisyui" { themes: light, dark; }
 
+@font-face {
+  font-family: 'Ford F-1';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/FordF-1-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ford F-1';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/FordF-1-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ford F-1';
+  font-style: normal;
+  font-weight: 500 599;
+  font-display: swap;
+  src: url('/fonts/FordF-1-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ford F-1';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/FordF-1-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Ford F-1';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/FordF-1-Bold.woff2') format('woff2');
+}
+
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: 'Ford F-1', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
 }
 
 body {
